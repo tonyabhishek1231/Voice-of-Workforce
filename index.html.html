@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice of Workforce</title>
+  <style>
+    :root {
+      --ink: #0B1120;
+      --ink-2: #1E293B;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --slate-400: #94A3B8;
+      --slate-300: #CBD5E1;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --surface: #F8FAFC;
+      --white: #FFFFFF;
+      --blue: #2563EB;
+      --blue-soft: #EFF6FF;
+      --blue-border: #BFDBFE;
+      --indigo: #4F46E5;
+      --indigo-soft: #EEF2FF;
+      --indigo-border: #C7D2FE;
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+      --amber-border: #FDE68A;
+      --rose: #E11D48;
+      --rose-soft: #FFF1F2;
+      --rose-border: #FECDD3;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.03);
+      --shadow-lg: 0 18px 40px -8px rgba(15, 23, 42, 0.18), 0 6px 16px -4px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--surface);
+      color: var(--ink);
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* HEADER */
+    .topbar {
+      background: var(--ink);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 18px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #3B82F6;
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.9);
+    }
+    .brand h1 {
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+
+    /* NAV PILLS */
+    .nav-group {
+      display: flex;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: #94A3B8;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .nav-btn:hover { color: #FFFFFF; }
+    .nav-btn.active {
+      background: #FFFFFF;
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    /* CONTROLS */
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .ctrl-select {
+      background: #131C31;
+      color: #E2E8F0;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+    }
+    .ctrl-select:focus { border-color: #3B82F6; }
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: #1E293B;
+      color: #E2E8F0;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+    .ctrl-btn:hover { background: #334155; }
+    .ctrl-btn.primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+    }
+    .ctrl-btn.primary:hover { background: #1D4ED8; }
+    .icon-sm { width: 13px; height: 13px; flex-shrink: 0; }
+
+    /* LIVE READOUT STRIP */
+    .readout-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .readout-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 11px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .readout-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 280px;
+    }
+    .readout-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      padding: 4px 9px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+    .readout-text {
+      font-size: 12.5px;
+      color: var(--slate-700);
+      font-weight: 500;
+    }
+    .channel-pills-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .mini-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* LIVE CSV STATUS BAR */
+    .csv-banner {
+      background: #ECFDF5;
+      border-bottom: 1px solid #A7F3D0;
+      color: #065F46;
+      font-size: 12px;
+      font-weight: 600;
+      display: none;
+    }
+    .csv-banner.active { display: block; }
+    .csv-banner-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 7px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .reset-btn {
+      border: 1px solid #6EE7B7;
+      background: #FFFFFF;
+      color: #065F46;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .reset-btn:hover { background: #D1FAE5; }
+
+    /* MAIN LAYOUT */
+    .workspace {
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 22px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      flex: 1;
+    }
+    .section { display: flex; flex-direction: column; gap: 20px; }
+    .hidden { display: none !important; }
+
+    /* GRIDS */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+    .col-7 { grid-column: span 7; }
+    .col-5 { grid-column: span 5; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+    /* CARDS */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+    }
+    .kpi-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--slate-500); }
+    .kpi-val-row { display: flex; align-items: baseline; gap: 8px; }
+    .kpi-val { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--ink); }
+    .kpi-sub { font-size: 12px; color: var(--slate-500); font-weight: 500; }
+    .kpi-foot { padding-top: 10px; border-top: 1px solid var(--slate-100); display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
+
+    /* BADGES */
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; font-weight: 600; padding: 2px 8px;
+      border-radius: 999px; border: 1px solid transparent; white-space: nowrap;
+    }
+    .b-emerald { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+    .b-blue { background: var(--blue-soft); color: var(--blue); border-color: var(--blue-border); }
+    .b-indigo { background: var(--indigo-soft); color: var(--indigo); border-color: var(--indigo-border); }
+    .b-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .b-rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+    .b-slate { background: var(--slate-100); color: var(--slate-700); border-color: var(--slate-200); }
+
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .card-title { font-size: 14.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+    .card-desc { font-size: 12px; color: var(--slate-500); margin-top: 2px; }
+    .link-btn { border: none; background: transparent; color: var(--blue); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .link-btn:hover { text-decoration: underline; }
+
+    /* LEGEND */
+    .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 11px; font-weight: 600; color: var(--slate-600); }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .sq { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+
+    /* SVG CHARTS */
+    .chart-box { position: relative; width: 100%; }
+    .chart-svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .bubble-node { cursor: pointer; transition: opacity 0.15s ease; }
+    .bubble-node:hover { opacity: 1 !important; stroke: #0B1120; stroke-width: 2.2; }
+
+
+    /* RANKED RISK VS STRENGTH BARS */
+    .rank-wrap { display: flex; flex-direction: column; gap: 10px; }
+    .rank-group-lbl {
+      font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 2px;
+    }
+    .rank-list { display: flex; flex-direction: column; gap: 7px; }
+    .rank-row {
+      display: grid; grid-template-columns: minmax(115px, 1.35fr) minmax(90px, 1.4fr) auto;
+      align-items: center; gap: 10px; padding: 6px 8px; border-radius: 9px;
+      cursor: pointer; transition: background 0.14s ease; border: 1px solid transparent;
+    }
+    .rank-row:hover { background: var(--surface); border-color: var(--slate-200); }
+    .rank-name {
+      font-size: 12px; font-weight: 700; color: var(--ink);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .rank-track {
+      position: relative; height: 10px; background: var(--slate-100);
+      border-radius: 999px; overflow: hidden;
+    }
+    .rank-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .rank-target {
+      position: absolute; top: 0; bottom: 0; left: 80%; width: 1.5px;
+      background: rgba(15, 23, 42, 0.28); pointer-events: none;
+    }
+    .rank-meta {
+      display: flex; align-items: center; justify-content: flex-end; gap: 6px;
+      min-width: 96px; flex-shrink: 0;
+    }
+    .rank-score { font-size: 12px; font-weight: 800; color: var(--ink); }
+    .rank-pill {
+      font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 5px;
+      white-space: nowrap;
+    }
+    .rank-divider { height: 1px; background: var(--slate-100); margin: 4px 0; }
+
+    /* TOOLTIP */
+    .tooltip {
+      position: fixed; z-index: 60; pointer-events: none;
+      background: var(--ink); color: var(--white); padding: 10px 13px;
+      border-radius: 10px; font-size: 11.5px; line-height: 1.5;
+      box-shadow: var(--shadow-lg); max-width: 260px; display: none;
+    }
+    .tooltip strong { display: block; font-size: 12px; margin-bottom: 3px; color: #FFFFFF; }
+    .tooltip .t-muted { color: #94A3B8; }
+
+    /* MILESTONE STRIP */
+    .milestone-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--slate-100); }
+    .ms-box { background: var(--surface); border: 1px solid var(--slate-200); border-radius: 10px; padding: 10px 12px; }
+    .ms-box.alert { background: #FFF5F6; border-color: var(--rose-border); }
+    .ms-kicker { font-size: 10.5px; font-weight: 700; color: var(--slate-500); text-transform: uppercase; letter-spacing: 0.04em; }
+    .ms-box.alert .ms-kicker { color: var(--rose); }
+    .ms-title { font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+    .ms-sub { font-size: 11px; font-weight: 600; margin-top: 2px; }
+
+    /* 4-CHANNEL CONVERGENCE CARDS */
+    .ch-list { display: flex; flex-direction: column; gap: 10px; }
+    .ch-item { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--slate-200); background: #FAFBFD; }
+    .ch-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .ch-name { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink); }
+    .ch-desc { font-size: 11.5px; color: var(--slate-600); margin-top: 5px; }
+    .convergence-foot {
+      margin: 16px -22px -20px; padding: 12px 22px; background: var(--slate-100);
+      border-top: 1px solid var(--slate-200); border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px;
+    }
+
+    /* ACTION CARDS */
+    .act-list { display: flex; flex-direction: column; gap: 10px; }
+    .act-item { padding: 13px 15px; border-radius: 12px; border: 1px solid var(--slate-200); display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .act-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 11.5px; color: var(--slate-500); }
+    .act-area { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+    .act-fix { font-size: 12.5px; color: var(--slate-700); margin: 4px 0; }
+    .act-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+
+    /* TABLES */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--slate-500); padding: 10px 10px; border-bottom: 1px solid var(--slate-200); white-space: nowrap; }
+    td { font-size: 12.5px; padding: 11px 10px; border-bottom: 1px solid var(--slate-100); vertical-align: middle; }
+    tbody tr.clickable { cursor: pointer; }
+    tbody tr.clickable:hover { background: var(--slate-100); }
+    .score-chip { display: inline-block; padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 12px; border: 1px solid transparent; }
+    .spark-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 22px; }
+    .spark-bar { width: 7px; border-radius: 2px 2px 0 0; }
+
+    /* TOOLBAR & VOICES */
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .input-light { border: 1px solid var(--slate-200); background: var(--white); color: var(--ink); border-radius: 8px; padding: 6px 11px; font-size: 12px; outline: none; }
+    .input-light:focus { border-color: var(--blue); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill-filter { border: 1px solid var(--slate-200); background: var(--white); color: var(--slate-600); font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 9px; cursor: pointer; }
+    .pill-filter.active { background: var(--ink); color: var(--white); border-color: var(--ink); }
+    .voice-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-lg); padding: 18px 20px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .voice-quote { font-size: 13px; color: var(--ink); font-weight: 500; line-height: 1.5; margin-top: 8px; }
+    .voice-foot { padding-top: 10px; border-top: 1px solid var(--slate-100); font-size: 12px; color: var(--slate-600); display: flex; flex-direction: column; gap: 4px; }
+    .oe-list { list-style: none; margin-top: 10px; display: flex; flex-direction: column; gap: 7px; font-size: 12px; color: var(--slate-700); }
+    .oe-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    /* DRAWER */
+    .backdrop { position: fixed; inset: 0; background: rgba(11, 17, 32, 0.42); z-index: 45; display: none; }
+    .backdrop.open { display: block; }
+    .drawer { position: fixed; top: 0; right: 0; height: 100vh; width: 100%; max-width: 470px; background: var(--white); z-index: 50; box-shadow: var(--shadow-lg); transform: translateX(100%); transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1); display: flex; flex-direction: column; }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { padding: 18px 22px; background: var(--surface); border-bottom: 1px solid var(--slate-200); display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .drawer-close { border: none; background: transparent; color: var(--slate-500); font-size: 20px; line-height: 1; padding: 4px 8px; border-radius: 6px; cursor: pointer; }
+    .drawer-close:hover { background: var(--slate-200); color: var(--ink); }
+    .drawer-body { padding: 20px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; font-size: 12.5px; }
+    .d-box { padding: 14px; border-radius: 12px; border: 1px solid var(--slate-200); background: var(--white); }
+
+
+    /* PASTE FROM EXCEL MODAL */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(11, 17, 32, 0.55);
+      z-index: 65; display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--white); border-radius: var(--radius-lg); width: 100%; max-width: 680px;
+      box-shadow: var(--shadow-lg); overflow: hidden; display: flex; flex-direction: column;
+    }
+    .modal-head {
+      padding: 16px 22px; background: var(--surface); border-bottom: 1px solid var(--slate-200);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .modal-body { padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; }
+    .paste-area {
+      width: 100%; height: 220px; border: 1.5px solid var(--slate-300); border-radius: 10px;
+      padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px; color: var(--ink); resize: vertical; outline: none; background: #FAFBFD;
+    }
+    .paste-area:focus { border-color: var(--blue); background: var(--white); }
+    .modal-foot {
+      padding: 14px 22px; background: var(--surface); border-top: 1px solid var(--slate-200);
+      display: flex; align-items: center; justify-content: flex-end; gap: 10px;
+    }
+
+    /* TOAST */
+    .toast { position: fixed; bottom: 20px; right: 20px; z-index: 70; background: var(--ink); color: var(--white); padding: 11px 16px; border-radius: 10px; font-size: 12px; font-weight: 600; box-shadow: var(--shadow-lg); display: none; align-items: center; gap: 8px; }
+    .toast.show { display: flex; }
+
+    
+    /* EMPTY UPLOAD STATE */
+    .empty-state {
+      background: var(--white);
+      border: 2px dashed var(--slate-300);
+      border-radius: var(--radius-lg);
+      padding: 56px 28px;
+      text-align: center;
+      max-width: 640px;
+      margin: 48px auto;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .empty-state.dragover {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+    .empty-icon {
+      width: 52px; height: 52px;
+      margin: 0 auto 16px;
+      border-radius: 14px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .empty-state h2 { font-size: 19px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+    .empty-state p { font-size: 13px; color: var(--slate-600); max-width: 460px; margin: 0 auto 22px; line-height: 1.55; }
+    .empty-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+    .btn-upload-lg {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--blue); color: #FFFFFF; border: none;
+      padding: 11px 20px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: background 0.15s ease;
+    }
+    .btn-upload-lg:hover { background: #1D4ED8; }
+    .btn-outline-lg {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--white); color: var(--ink); border: 1px solid var(--slate-300);
+      padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: background 0.15s ease;
+    }
+    .btn-outline-lg:hover { background: var(--slate-100); }
+    .clear-btn {
+      border: 1px solid #FCA5A5;
+      background: #FFFFFF;
+      color: #B91C1C;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .clear-btn:hover { background: #FEE2E2; }
+
+    @media (max-width: 1180px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .col-7, .col-5 { grid-column: span 12; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .topbar-inner { flex-wrap: wrap; height: auto; padding: 12px 16px; }
+    }
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .milestone-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF; }
+      .topbar { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- EXECUTIVE COMMAND HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>Voice of Workforce</h1>
+      </div>
+
+      <nav class="nav-group" id="mainNav">
+        <button data-tab="overview" class="nav-btn active">Overview</button>
+        <button data-tab="matrix" class="nav-btn">Surveys (20 Areas)</button>
+        <button data-tab="voices" class="nav-btn">Employee Voices</button>
+        <button data-tab="actions" class="nav-btn">Action Tracker</button>
+      </nav>
+
+      <div class="controls no-print">
+        <select id="deptFilter" class="ctrl-select" aria-label="Filter by Department"></select>
+
+        <select id="milestoneFilter" class="ctrl-select" aria-label="Filter by Milestone">
+          <option value="All">All 0–90 Days</option>
+          <option value="Day 7">Day 7</option>
+          <option value="Day 30">Day 30</option>
+          <option value="Day 60">Day 60</option>
+          <option value="Day 90">Day 90</option>
+        </select>
+
+        <button class="ctrl-btn primary" onclick="openPasteModal()" title="Copy rows from Excel (Ctrl+C) and paste directly here">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Paste Excel</span>
+        </button>
+
+        <label class="ctrl-btn" title="Upload your Excel (.xlsx) or CSV file directly">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Upload Excel / CSV</span>
+          <input type="file" id="csvUpload" accept=".xlsx,.csv" class="hidden" />
+        </label>
+
+        <button class="ctrl-btn primary" onclick="window.print()">
+          <span>PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LIVE CSV ACTIVE BANNER -->
+  <div id="csvBanner" class="csv-banner no-print">
+    <div class="csv-banner-inner">
+      <span id="csvBannerText">Live CSV Mode Active</span>
+      <div style="display:flex;align-items:center;gap:8px;"><button class="reset-btn" onclick="openPasteModal()">Paste from Excel</button><label class="reset-btn" style="cursor:pointer;">Replace File<input type="file" id="csvReplace" accept=".xlsx,.csv" class="hidden" /></label><button class="clear-btn" onclick="clearDashboardData()">Clear Data</button></div>
+    </div>
+  </div>
+
+  <!-- LIVE EXECUTIVE DIAGNOSIS STRIP -->
+  <div id="readoutBar" class="readout-bar hidden">
+    <div class="readout-inner">
+      <div class="readout-left">
+        <span class="readout-tag"><span class="pulse-dot"></span>Executive Readout</span>
+        <p id="executiveNarrative" class="readout-text"></p>
+      </div>
+      <div class="channel-pills-bar">
+        <span id="badgeSurveys" class="mini-chip b-slate">142 Surveys</span>
+        <span id="badgeOneOnOne" class="mini-chip b-indigo">28 1:1 Notes</span>
+        <span id="badgeFG" class="mini-chip b-amber">8 Focus Groups</span>
+        <span id="badgeExits" class="mini-chip b-rose">9 Early Exits</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="workspace">
+    <!-- EMPTY STATE (Shown until a CSV is uploaded) -->
+    <section id="emptyState" class="empty-state">
+      <div class="empty-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      </div>
+      <h2>No Data Loaded Yet</h2>
+      <p>Upload your <strong>Excel (.xlsx)</strong> workbook directly (or drag &amp; drop it here)—the dashboard automatically reads the <strong>Feedback_Data</strong> tab with zero CSV saving needed. You can also upload a CSV or paste straight from Excel.</p>
+      <div class="empty-actions">
+        <label class="btn-upload-lg" style="cursor:pointer;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Upload Excel (.xlsx) / CSV</span>
+          <input type="file" id="csvUploadEmpty" accept=".xlsx,.csv" class="hidden" />
+        </label>
+        <button class="btn-outline-lg" onclick="openPasteModal()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Paste from Excel</span>
+        </button>
+      </div>
+    </section>
+
+
+    <!-- ==================== TAB 1: EXECUTIVE OVERVIEW ==================== -->
+    <section id="tab-overview" class="section">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">90-Day Retention Rate</span>
+            <span class="badge b-emerald" id="kpiRetTag">Target ≥ 94%</span>
+          </div>
+          <div class="kpi-val-row">
+            <span id="kpiRetentionVal" class="kpi-val tabular">93.7%</span>
+            <span id="kpiCohortSize" class="kpi-sub">Active cohort</span>
+          </div>
+          <div class="kpi-foot">
+            <span style="color:var(--slate-500)">Early Exits (&lt;90d)</span>
+            <span id="kpiExitsCount" style="font-weight:700;color:var(--rose)" class="tabular">9 hires (6 preventable)</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Overall Feedback Score</span>
+            <span id="kpiEnpsBadge" class="badge b-blue">eNPS +38</span>
+          </div>
+          <div class="kpi-val-row">
+            <span id="kpiOverallScore" class="kpi-val tabular">3.91</span>
+            <span class="kpi-sub">/ 5.0 across 20 areas</span>
+          </div>
+          <div class="kpi-foot">
+            <span style="color:var(--slate-500)">Intent to Stay (1–5)</span>
+            <span id="kpiIntentStay" style="font-weight:700;color:var(--ink)" class="tabular">4.02 / 5.0</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">New Hires at Risk</span>
+            <span class="badge b-rose">Needs Attention</span>
+          </div>
+          <div class="kpi-val-row">
+            <span id="kpiRiskCount" class="kpi-val tabular" style="color:var(--rose)">18</span>
+            <span id="kpiRiskPct" class="kpi-sub">12.7% of new hires</span>
+          </div>
+          <div class="kpi-foot">
+            <span style="color:var(--slate-500)">Top Risk Reason</span>
+            <span id="kpiTopTrigger" style="font-weight:700;color:var(--ink)">Role Clarity &amp; Goals</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">Issues Resolved</span>
+            <span id="kpiSlaBadge" class="badge b-emerald">84% Resolved</span>
+          </div>
+          <div class="kpi-val-row">
+            <span id="kpiSavesVal" class="kpi-val tabular" style="color:var(--emerald)">14 / 19</span>
+            <span class="kpi-sub" id="kpiSavesSub">actions closed</span>
+          </div>
+          <div class="kpi-foot">
+            <span style="color:var(--slate-500)">Open Actions</span>
+            <span id="kpiOpenActions" style="font-weight:700;color:var(--ink)" class="tabular">3 active</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRIMARY VISUALS ROW -->
+      <div class="grid-12">
+        <div class="card col-7">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">90-Day New-Hire Journey</h2>
+              <p class="card-desc">Top: Survey scores (1–5) across milestones · Bottom: Actual &lt;90-day early exits</p>
+            </div>
+            <div class="legend">
+              <span class="legend-item"><span class="dot" style="background:var(--blue)"></span>Overall Score</span>
+              <span class="legend-item"><span class="dot" style="background:var(--emerald)"></span>Intent to Stay</span>
+              <span class="legend-item"><span class="dot" style="background:var(--amber)"></span>Manager Support</span>
+              <span class="legend-item"><span class="sq" style="background:var(--rose);border:1.5px solid var(--rose)"></span>Early Exits</span>
+            </div>
+          </div>
+
+          <div class="chart-box" id="trajectorySvgBox"></div>
+
+          <div class="milestone-grid" id="milestoneCallouts"></div>
+        </div>
+
+        <div class="card col-5">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Top 5 Risk Areas vs. Top 3 Strengths</h2>
+              <p class="card-desc">Lowest- and highest-scoring feedback areas (1–5 scale, dashed line = 4.0 target) · Click any row to inspect</p>
+            </div>
+          </div>
+
+          <div class="chart-box" id="quadrantSvgBox"></div>
+
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--slate-100);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <div class="legend">
+              <span class="legend-item"><span class="dot" style="background:var(--rose)"></span>Act Now (&lt;3.0)</span>
+              <span class="legend-item"><span class="dot" style="background:var(--amber)"></span>Watchlist (3.0–3.5)</span>
+              <span class="legend-item"><span class="dot" style="background:var(--emerald)"></span>Strength (≥4.0)</span>
+            </div>
+            <button class="link-btn" onclick="switchTab('matrix')">Open Surveys (20 Areas) →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECONDARY ROW -->
+      <div class="grid-12">
+        <div class="card col-5" style="justify-content:space-between;">
+          <div>
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">All 4 Feedback Channels</h2>
+                <p class="card-desc">How Surveys, 1:1s, Focus Groups, and Exit Interviews align</p>
+              </div>
+              <button class="link-btn" onclick="switchTab('voices')">Read Voices →</button>
+            </div>
+            <div class="ch-list" id="channelCards"></div>
+          </div>
+          <div class="convergence-foot">
+            <span style="color:var(--slate-600);font-weight:600">Top cross-channel priority:</span>
+            <span id="topConvergenceBadge" class="badge b-rose">Role Clarity &amp; Goals</span>
+          </div>
+        </div>
+
+        <div class="card col-7">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Top Action Items &amp; Ownership</h2>
+              <p class="card-desc">Direct fixes triggered by multi-channel feedback, with clear owners and verified outcomes</p>
+            </div>
+            <button class="link-btn" onclick="switchTab('actions')">View All Actions →</button>
+          </div>
+          <div class="act-list" id="overviewActionsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ALL 20 FEEDBACK AREAS MATRIX ==================== -->
+    <section id="tab-matrix" class="section hidden">
+      <div class="card">
+        <div class="toolbar" style="margin-bottom:16px;">
+          <div>
+            <h2 class="card-title" style="font-size:16px;">Surveys (20 Areas) — Score &amp; 4-Channel Matrix</h2>
+            <p class="card-desc">Click any row to open the slide-over drill-down with Survey trend, 1:1 notes, Focus Group flags, Exit mentions, and assigned fix</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <input type="text" id="matrixSearch" class="input-light" placeholder="Search area or owner..." style="width:190px;" />
+            <select id="matrixSort" class="input-light" style="font-weight:600;">
+              <option value="risk">Sort: Highest Attrition Risk</option>
+              <option value="scoreAsc">Sort: Lowest Survey Score</option>
+              <option value="scoreDesc">Sort: Highest Survey Score</option>
+              <option value="mentions">Sort: Most Total Mentions</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feedback Area</th>
+                <th>Survey (1–5)</th>
+                <th>D7 → D90 Trend</th>
+                <th style="text-align:center">1:1 Notes</th>
+                <th style="text-align:center">Focus Groups</th>
+                <th style="text-align:center">Exit Mentions</th>
+                <th>Attrition Risk</th>
+                <th>Accountable Owner</th>
+              </tr>
+            </thead>
+            <tbody id="matrixTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: QUALITATIVE INTELLIGENCE ==================== -->
+    <section id="tab-voices" class="section hidden">
+      <div class="toolbar">
+        <div class="pill-row" id="voiceChannelPills">
+          <button data-channel="All" class="pill-filter active">All Channels</button>
+          <button data-channel="1:1 Discussion" class="pill-filter">1:1 Discussions</button>
+          <button data-channel="Focus Group" class="pill-filter">Focus Groups</button>
+          <button data-channel="Exit Interview" class="pill-filter">Exit Interviews (&lt;90d)</button>
+          <button data-channel="Survey Open-Ended" class="pill-filter">Survey Open-Ended</button>
+        </div>
+        <select id="voiceSentimentFilter" class="input-light" style="font-weight:600;">
+          <option value="All">All Sentiments</option>
+          <option value="Risk">Risk / Friction</option>
+          <option value="Positive">What's Working</option>
+        </select>
+      </div>
+
+      <div class="grid-2" id="voicesFeed"></div>
+    </section>
+
+    <!-- ==================== TAB 4: ACTION & SAVE TRACKER ==================== -->
+    <section id="tab-actions" class="section hidden">
+      <div class="card">
+        <div class="toolbar" style="margin-bottom:16px;">
+          <div>
+            <h2 class="card-title" style="font-size:16px;">Closed-Loop Action &amp; Retention Save Tracker</h2>
+            <p class="card-desc">Every low score, 1:1 escalation, focus group pattern, or exit interview root cause linked to an owner and status</p>
+          </div>
+          <select id="actionStatusFilter" class="input-light" style="font-weight:600;">
+            <option value="All">All Statuses</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Overdue">Overdue</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Trigger &amp; Listening Source</th>
+                <th>Root Cause &amp; Fix Implemented</th>
+                <th>Accountable Owner</th>
+                <th>Status</th>
+                <th>Verified Outcome</th>
+              </tr>
+            </thead>
+            <tbody id="actionsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="tooltip" class="tooltip"></div>
+  <div id="drawerBackdrop" class="backdrop" onclick="closeDrawer()"></div>
+  <aside id="detailDrawer" class="drawer" aria-label="Area Drill-Down">
+    <div class="drawer-head">
+      <div>
+        <div id="drawerCategory" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--blue)">Feedback Area Deep-Dive</div>
+        <h3 id="drawerTitle" style="font-size:18px;font-weight:800;color:var(--ink);margin-top:2px;">Role Clarity &amp; Goals</h3>
+      </div>
+      <button class="drawer-close" onclick="closeDrawer()" aria-label="Close">&times;</button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+  </aside>
+  <div id="pasteModal" class="modal-backdrop" onclick="if(event.target===this) closePasteModal()">
+    <div class="modal-card" role="dialog" aria-label="Paste Data from Excel">
+      <div class="modal-head">
+        <div>
+          <h3 style="font-size:15.5px;font-weight:800;color:var(--ink);">Paste Directly from Excel</h3>
+          <p style="font-size:12px;color:var(--slate-500);margin-top:2px;">In Excel's <strong>Feedback_Data</strong> tab, press <strong>Ctrl + A</strong> → <strong>Ctrl + C</strong>, then paste below.</p>
+        </div>
+        <button class="drawer-close" onclick="closePasteModal()" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <textarea id="pasteInput" class="paste-area" placeholder="Click here and press Ctrl + V to paste your Excel rows (include Row 1 headers)..."></textarea>
+        <div style="font-size:11.5px;color:var(--slate-500);">Works with both direct Excel copy-paste (Tab-separated) and CSV text. Blank rows are skipped automatically.</div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-outline-lg" style="padding:8px 14px;font-size:12.5px;" onclick="closePasteModal()">Cancel</button>
+        <button class="btn-upload-lg" style="padding:8px 18px;font-size:12.5px;" onclick="loadPastedData()">Load Into Dashboard</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast"><span class="dot" style="background:#34D399"></span><span id="toastText"></span></div>
+
+  <script>
+    // =========================================================================
+    // RUNTIME STATE (Sample Mode vs. Live CSV Mode)
+    // =========================================================================
+    let liveCsvRows = null;
+    let liveFileName = '';
+    let currentDept = 'All';
+    let currentMilestone = 'All';
+    let currentVoiceChannel = 'All';
+    let currentVoiceSentiment = 'All';
+    let renderedAreasCache = [];
+
+
+    // =========================================================================
+    // ZERO-CDN NATIVE EXCEL (.XLSX) PARSER (Pure Browser ZIP + XML)
+    // =========================================================================
+    async function inflateRawBytes(bytes) {
+      const ds = new DecompressionStream('deflate-raw');
+      const writer = ds.writable.getWriter();
+      writer.write(bytes);
+      writer.close();
+      const buf = await new Response(ds.readable).arrayBuffer();
+      return new Uint8Array(buf);
+    }
+
+    async function unzipXlsxEntries(arrayBuffer) {
+      const bytes = new Uint8Array(arrayBuffer);
+      const view = new DataView(arrayBuffer);
+      // Locate End of Central Directory (0x06054b50)
+      let eocd = -1;
+      for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+        if (view.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+      }
+      if (eocd === -1) throw new Error('Invalid .xlsx archive');
+      const cdOffset = view.getUint32(eocd + 16, true);
+      const cdCount = view.getUint16(eocd + 10, true);
+      const td = new TextDecoder('utf-8');
+      const files = {};
+      let pos = cdOffset;
+      for (let idx = 0; idx < cdCount; idx++) {
+        if (view.getUint32(pos, true) !== 0x02014b50) break;
+        const method = view.getUint16(pos + 10, true);
+        const compSize = view.getUint32(pos + 20, true);
+        const nameLen = view.getUint16(pos + 28, true);
+        const extraLen = view.getUint16(pos + 30, true);
+        const commentLen = view.getUint16(pos + 32, true);
+        const localOffset = view.getUint32(pos + 42, true);
+        const name = td.decode(bytes.subarray(pos + 46, pos + 46 + nameLen));
+        pos += 46 + nameLen + extraLen + commentLen;
+
+        // Only decompress XML/rels files we actually need
+        if (!name.startsWith('xl/') || (!name.endsWith('.xml') && !name.endsWith('.rels'))) continue;
+        const lNameLen = view.getUint16(localOffset + 26, true);
+        const lExtraLen = view.getUint16(localOffset + 28, true);
+        const dataStart = localOffset + 30 + lNameLen + lExtraLen;
+        const rawSlice = bytes.subarray(dataStart, dataStart + compSize);
+        let outBytes;
+        if (method === 0) outBytes = rawSlice;
+        else if (method === 8) outBytes = await inflateRawBytes(rawSlice);
+        else continue;
+        files[name] = td.decode(outBytes);
+      }
+      return files;
+    }
+
+    function colLettersToIndex(ref) {
+      const m = /^([A-Z]+)/i.exec(ref || '');
+      if (!m) return -1;
+      const letters = m[1].toUpperCase();
+      let idx = 0;
+      for (let i = 0; i < letters.length; i++) idx = idx * 26 + (letters.charCodeAt(i) - 64);
+      return idx - 1;
+    }
+
+    async function parseXLSX(arrayBuffer) {
+      const files = await unzipXlsxEntries(arrayBuffer);
+      const dp = new DOMParser();
+
+      // 1. Parse sharedStrings if present
+      const sharedStrings = [];
+      if (files['xl/sharedStrings.xml']) {
+        const ssDoc = dp.parseFromString(files['xl/sharedStrings.xml'], 'application/xml');
+        const sis = ssDoc.getElementsByTagName('si');
+        for (let i = 0; i < sis.length; i++) {
+          const ts = sis[i].getElementsByTagName('t');
+          let txt = '';
+          for (let j = 0; j < ts.length; j++) txt += ts[j].textContent || '';
+          sharedStrings.push(txt);
+        }
+      }
+
+      // 2. Map sheet names -> worksheet XML paths
+      const relMap = {};
+      if (files['xl/_rels/workbook.xml.rels']) {
+        const rDoc = dp.parseFromString(files['xl/_rels/workbook.xml.rels'], 'application/xml');
+        const rels = rDoc.getElementsByTagName('Relationship');
+        for (let i = 0; i < rels.length; i++) {
+          const id = rels[i].getAttribute('Id');
+          let target = rels[i].getAttribute('Target') || '';
+          target = target.replace(/^\//, '');
+          if (!target.startsWith('xl/')) target = 'xl/' + target;
+          relMap[id] = target;
+        }
+      }
+
+      const sheets = [];
+      if (files['xl/workbook.xml']) {
+        const wbDoc = dp.parseFromString(files['xl/workbook.xml'], 'application/xml');
+        const sNodes = wbDoc.getElementsByTagName('sheet');
+        for (let i = 0; i < sNodes.length; i++) {
+          const name = sNodes[i].getAttribute('name') || '';
+          const rid = sNodes[i].getAttribute('r:id') || sNodes[i].getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
+          const path = relMap[rid] || `xl/worksheets/sheet${i + 1}.xml`;
+          sheets.push({ name, path });
+        }
+      }
+
+      // Smart sheet priority: Feedback_Data -> Dashboard_CSV_Export -> Master_Log -> first sheet
+      const preferredNames = ['feedback_data', 'dashboard_csv_export', 'master_log'];
+      let targetSheet = null;
+      for (const pn of preferredNames) {
+        targetSheet = sheets.find(s => s.name.toLowerCase().trim() === pn && files[s.path]);
+        if (targetSheet) break;
+      }
+      if (!targetSheet) targetSheet = sheets.find(s => files[s.path]);
+      if (!targetSheet) {
+        const firstKey = Object.keys(files).find(k => k.startsWith('xl/worksheets/sheet'));
+        if (!firstKey) return { rows: [], sheetName: '' };
+        targetSheet = { name: 'Sheet1', path: firstKey };
+      }
+
+      // 3. Parse target worksheet rows
+      const wsDoc = dp.parseFromString(files[targetSheet.path], 'application/xml');
+      const rowNodes = wsDoc.getElementsByTagName('row');
+      const rawRows = [];
+      for (let i = 0; i < rowNodes.length; i++) {
+        const cells = rowNodes[i].getElementsByTagName('c');
+        const rowArr = [];
+        let fallbackCol = 0;
+        for (let j = 0; j < cells.length; j++) {
+          const c = cells[j];
+          const ref = c.getAttribute('r');
+          const colIdx = ref ? colLettersToIndex(ref) : fallbackCol;
+          fallbackCol = colIdx + 1;
+          const t = c.getAttribute('t') || '';
+          let val = '';
+          if (t === 's') {
+            const vEl = c.getElementsByTagName('v')[0];
+            const sIdx = vEl ? parseInt(vEl.textContent, 10) : -1;
+            val = (sIdx >= 0 && sharedStrings[sIdx] !== undefined) ? sharedStrings[sIdx] : '';
+          } else if (t === 'inlineStr') {
+            const ts = c.getElementsByTagName('t');
+            for (let k = 0; k < ts.length; k++) val += ts[k].textContent || '';
+          } else if (t === 'b') {
+            const vEl = c.getElementsByTagName('v')[0];
+            val = vEl && vEl.textContent === '1' ? 'TRUE' : 'FALSE';
+          } else {
+            const vEl = c.getElementsByTagName('v')[0];
+            val = vEl ? (vEl.textContent || '') : '';
+          }
+          rowArr[colIdx] = String(val).trim();
+        }
+        // Normalize sparse holes to ''
+        for (let k = 0; k < rowArr.length; k++) if (rowArr[k] === undefined) rowArr[k] = '';
+        if (rowArr.some(v => v !== '')) rawRows.push(rowArr);
+      }
+
+      // Find header row (first row containing employee_id or feedback_area, else row 0)
+      let hdrIdx = rawRows.findIndex(r => r.some(c => {
+        const n = c.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+        return n.includes('employee_id') || n.includes('feedback_area');
+      }));
+      if (hdrIdx === -1) hdrIdx = 0;
+      if (rawRows.length <= hdrIdx + 1) return { rows: [], sheetName: targetSheet.name };
+
+      const headers = rawRows[hdrIdx].map(h => h.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''));
+      const objects = [];
+      for (let i = hdrIdx + 1; i < rawRows.length; i++) {
+        const r = rawRows[i];
+        const obj = {};
+        headers.forEach((h, idx) => { if (h) obj[h] = r[idx] !== undefined ? r[idx] : ''; });
+        // Skip rows where both employee_id and feedback_area are empty
+        if (obj.employee_id || obj.feedback_area || obj.score) objects.push(obj);
+      }
+      return { rows: objects, sheetName: targetSheet.name };
+    }
+
+    // =========================================================================
+    // RFC-4180 CSV PARSER & LIVE AGGREGATION ENGINE
+    // =========================================================================
+    function parseCSV(text) {
+      const firstLine = (text || '').split(/\r?\n/)[0] || '';
+      const delim = (firstLine.split('\t').length > firstLine.split(',').length) ? '\t' : ',';
+      const rows = [];
+      let row = [], cell = '', inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { cell += '"'; i++; }
+          else if (ch === '"') { inQuotes = false; }
+          else { cell += ch; }
+        } else {
+          if (ch === '"') { inQuotes = true; }
+          else if (ch === delim) { row.push(cell.trim()); cell = ''; }
+          else if (ch === '\n' || (ch === '\r' && next === '\n')) {
+            if (ch === '\r') i++;
+            row.push(cell.trim());
+            if (row.some(c => c !== '')) rows.push(row);
+            row = []; cell = '';
+          } else if (ch === '\r') {
+            row.push(cell.trim());
+            if (row.some(c => c !== '')) rows.push(row);
+            row = []; cell = '';
+          } else {
+            cell += ch;
+          }
+        }
+      }
+      if (cell !== '' || row.length > 0) {
+        row.push(cell.trim());
+        if (row.some(c => c !== '')) rows.push(row);
+      }
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''));
+      return rows.slice(1).map(r => {
+        const obj = {};
+        headers.forEach((h, idx) => { obj[h] = r[idx] !== undefined ? r[idx] : ''; });
+        return obj;
+      });
+    }
+
+    function normalizeStage(val) {
+      const v = (val || '').toLowerCase();
+      if (v.includes('7')) return 'Day 7';
+      if (v.includes('30')) return 'Day 30';
+      if (v.includes('60')) return 'Day 60';
+      if (v.includes('90')) return 'Day 90';
+      return 'Day 30';
+    }
+
+    function normalizeChannel(val) {
+      const v = (val || '').toLowerCase();
+      if (v.includes('1:1') || v.includes('1-1') || v.includes('one')) return '1:1 Discussion';
+      if (v.includes('focus')) return 'Focus Group';
+      if (v.includes('exit')) return 'Exit Interview';
+      if (v.includes('open')) return 'Survey Open-Ended';
+      return 'Survey';
+    }
+
+    function computeLiveSnapshot() {
+      const filtered = liveCsvRows.filter(r => {
+        const dOk = currentDept === 'All' || (r.department || 'General') === currentDept;
+        const mOk = currentMilestone === 'All' || normalizeStage(r.stage) === currentMilestone;
+        return dOk && mOk;
+      });
+
+      // Unique employees in filtered scope
+      const empSet = new Set();
+      const exitEmps = new Set();
+      const prevExitEmps = new Set();
+      const riskEmps = new Set();
+      let surveys = 0, oneOnOne = 0, fg = 0, exits = 0;
+      const intentVals = [], enpsVals = [];
+
+      // Group by Feedback_Area
+      const areaMap = {};
+      const voices = [];
+      const actions = [];
+
+      // Stage buckets for trajectory (use dept-filtered rows so trajectory always shows Day 7->90)
+      const deptRows = liveCsvRows.filter(r => currentDept === 'All' || (r.department || 'General') === currentDept);
+      const stages = ['Day 7', 'Day 30', 'Day 60', 'Day 90'];
+      const expBuckets = [[], [], [], []];
+      const intBuckets = [[], [], [], []];
+      const mgrBuckets = [[], [], [], []];
+      const exitBuckets = [new Set(), new Set(), new Set(), new Set()];
+
+      deptRows.forEach(r => {
+        const sIdx = stages.indexOf(normalizeStage(r.stage));
+        const sc = parseFloat(r.score);
+        const it = parseFloat(r.intent_to_stay);
+        const areaName = r.feedback_area || 'General Onboarding';
+        if (!isNaN(sc) && sc >= 1 && sc <= 5) {
+          expBuckets[sIdx].push(sc);
+          if (areaName.toLowerCase().includes('manager')) mgrBuckets[sIdx].push(sc);
+        }
+        if (!isNaN(it) && it >= 1 && it <= 5) intBuckets[sIdx].push(it);
+        if ((r.exited_under_90d || '').toLowerCase() === 'yes' || normalizeChannel(r.channel) === 'Exit Interview') {
+          exitBuckets[sIdx].add(r.employee_id || Math.random());
+        }
+      });
+
+      filtered.forEach((r, idx) => {
+        const empId = r.employee_id || `EMP-${idx + 1}`;
+        empSet.add(empId);
+        const ch = normalizeChannel(r.channel);
+        const stg = normalizeStage(r.stage);
+        const dept = r.department || 'General';
+        const area = r.feedback_area || 'General Onboarding';
+        const sc = parseFloat(r.score);
+        const it = parseFloat(r.intent_to_stay);
+        const en = parseFloat(r.enps);
+        const isExit = (r.exited_under_90d || '').toLowerCase() === 'yes' || ch === 'Exit Interview';
+        const isPrev = (r.preventable_exit || '').toLowerCase() === 'yes';
+        const sent = (r.sentiment || '').toLowerCase().includes('pos') ? 'Positive' : (sc >= 4 ? 'Positive' : 'Risk');
+
+        if (ch === 'Survey' || ch === 'Survey Open-Ended') surveys++;
+        else if (ch === '1:1 Discussion') oneOnOne++;
+        else if (ch === 'Focus Group') fg++;
+        else if (ch === 'Exit Interview') exits++;
+
+        if (isExit) { exitEmps.add(empId); if (isPrev) prevExitEmps.add(empId); }
+        if (!isNaN(it) && it >= 1 && it <= 5) intentVals.push(it);
+        if (!isNaN(en) && en >= 0 && en <= 10) enpsVals.push(en);
+        if ((!isNaN(sc) && sc <= 3.0) || (!isNaN(it) && it <= 3.0) || sent === 'Risk') riskEmps.add(empId);
+
+        if (!areaMap[area]) {
+          areaMap[area] = {
+            id: area.toLowerCase().replace(/[^a-z0-9]+/g, '_'),
+            name: area,
+            owner: r.owner || 'HRBP & Manager',
+            sla: '5 days',
+            scores: [],
+            stageScores: [[], [], [], []],
+            oneOnOne: 0, fg: 0, exits: 0,
+            quote: '', fix: ''
+          };
+        }
+        const aObj = areaMap[area];
+        if (!isNaN(sc) && sc >= 1 && sc <= 5) {
+          aObj.scores.push(sc);
+          aObj.stageScores[stages.indexOf(stg)].push(sc);
+        }
+        if (ch === '1:1 Discussion') aObj.oneOnOne++;
+        if (ch === 'Focus Group') aObj.fg++;
+        if (ch === 'Exit Interview' || isExit) aObj.exits++;
+        if (r.comment && !aObj.quote) aObj.quote = r.comment;
+        if (r.action_fix && !aObj.fix) aObj.fix = r.action_fix;
+        if (r.owner && aObj.owner === 'HRBP & Manager') aObj.owner = r.owner;
+
+        if (r.comment) {
+          voices.push({
+            channel: ch === 'Survey' ? 'Survey Open-Ended' : ch,
+            dept, milestone: stg, area, sentiment: sent,
+            quote: r.comment,
+            owner: r.owner || 'HRBP',
+            action: r.action_fix || 'Under review by HRBP & Manager.'
+          });
+        }
+        if (r.action_fix) {
+          const stRaw = (r.action_status || 'In Progress').toLowerCase();
+          const status = stRaw.includes('res') || stRaw.includes('done') ? 'Resolved' : stRaw.includes('over') || stRaw.includes('delay') ? 'Overdue' : 'In Progress';
+          actions.push({
+            dept, source: ch, area, fix: r.action_fix,
+            owner: r.owner || 'HRBP',
+            status,
+            outcome: status === 'Resolved' ? 'Completed & verified' : status === 'Overdue' ? 'Needs immediate follow-up' : 'Actively tracked'
+          });
+        }
+      });
+
+      const avgArr = arr => arr.length ? +(arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(2) : 0;
+      const totalEmps = Math.max(1, empSet.size);
+      const exitCount = exitEmps.size;
+      const retention = +(((totalEmps - exitCount) / totalEmps) * 100).toFixed(1);
+      const promoters = enpsVals.filter(v => v >= 9).length;
+      const detractors = enpsVals.filter(v => v <= 6).length;
+      const enps = enpsVals.length ? Math.round(((promoters - detractors) / enpsVals.length) * 100) : 0;
+      const intent = intentVals.length ? avgArr(intentVals) : 0;
+
+      const resolvedActions = actions.filter(a => a.status === 'Resolved').length;
+      const totalActions = actions.length;
+      const slaPct = totalActions ? Math.round((resolvedActions / totalActions) * 100) : 100;
+
+      const areas = Object.values(areaMap).map(a => {
+        const score = a.scores.length ? avgArr(a.scores) : 3.5;
+        const trend = a.stageScores.map(b => b.length ? avgArr(b) : score);
+        const totalQual = a.oneOnOne + a.fg + a.exits;
+        const risk = Math.min(95, Math.max(8, Math.round((5 - score) * 32 + a.exits * 14 + a.oneOnOne * 5 + a.fg * 6)));
+        return {
+          ...a, score, trend, totalQual, risk,
+          quote: a.quote || 'No verbatim comment recorded for this area yet.',
+          fix: a.fix || 'Review with accountable owner and assign next-step action.'
+        };
+      });
+
+      const fallbackScore = areas.length ? avgArr(areas.map(a => a.score)) : 3.8;
+      const expMs = expBuckets.map(b => b.length ? avgArr(b) : fallbackScore);
+      const intMs = intBuckets.map((b, i) => b.length ? avgArr(b) : expMs[i]);
+      const mgrMs = mgrBuckets.map((b, i) => b.length ? avgArr(b) : Math.max(2.6, +(expMs[i] - 0.35).toFixed(2)));
+      const exitMs = exitBuckets.map(s => s.size);
+
+      return {
+        stats: {
+          surveys, oneOnOne, fg, exits: exitCount, prevExits: prevExitEmps.size,
+          retention, enps, intent, riskCount: riskEmps.size, totalEmps,
+          saves: `${resolvedActions} / ${Math.max(1, totalActions)}`,
+          slaPct, expMs, intMs, mgrMs, exitMs, openActions: totalActions - resolvedActions
+        },
+        areas,
+        voices,
+        actions
+      };
+    }
+
+    // =========================================================================
+    // HELPERS & UI RENDERING
+    // =========================================================================
+    function populateDeptDropdown(depts) {
+      const sel = document.getElementById('deptFilter');
+      const prev = currentDept;
+      sel.innerHTML = `<option value="All">All Departments</option>` + depts.map(d => `<option value="${d}">${d}</option>`).join('');
+      if (depts.includes(prev)) sel.value = prev;
+      else { currentDept = 'All'; sel.value = 'All'; }
+    }
+
+    function scoreBadgeClass(score) { return score < 3.5 ? 'b-rose' : score < 3.9 ? 'b-amber' : 'b-emerald'; }
+    function riskBadge(risk) {
+      if (risk >= 65) return `<span class="badge b-rose"><span class="dot" style="background:var(--rose)"></span>High (${risk}%)</span>`;
+      if (risk >= 40) return `<span class="badge b-amber"><span class="dot" style="background:var(--amber)"></span>Medium (${risk}%)</span>`;
+      return `<span class="badge b-emerald"><span class="dot" style="background:var(--emerald)"></span>Low (${risk}%)</span>`;
+    }
+    function statusBadge(status) {
+      if (status === 'Resolved') return `<span class="badge b-emerald">Resolved</span>`;
+      if (status === 'Overdue') return `<span class="badge b-rose">Overdue</span>`;
+      return `<span class="badge b-blue">In Progress</span>`;
+    }
+    function channelBadge(ch) {
+      const cls = { '1:1 Discussion': 'b-indigo', 'Focus Group': 'b-amber', 'Exit Interview': 'b-rose', 'Survey Open-Ended': 'b-blue' }[ch] || 'b-slate';
+      return `<span class="badge ${cls}">${ch}</span>`;
+    }
+    function showTip(evt, html) {
+      const tip = document.getElementById('tooltip');
+      tip.innerHTML = html; tip.style.display = 'block';
+      let left = evt.clientX + 14, top = evt.clientY - 12;
+      if (left + tip.offsetWidth > window.innerWidth - 12) left = evt.clientX - tip.offsetWidth - 14;
+      if (top + tip.offsetHeight > window.innerHeight - 12) top = window.innerHeight - tip.offsetHeight - 12;
+      if (top < 12) top = 12;
+      tip.style.left = left + 'px'; tip.style.top = top + 'px';
+    }
+    function hideTip() { document.getElementById('tooltip').style.display = 'none'; }
+    function showToast(msg) {
+      document.getElementById('toastText').textContent = msg;
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 4000);
+    }
+
+    function renderTrajectorySvg(stats) {
+      const exp = stats.expMs, intent = stats.intMs, mgr = stats.mgrMs, exits = stats.exitMs;
+      const W = 680, H = 304;
+      const padL = 52, padR = 24;
+      const plotW = W - padL - padR;
+      const xs = [0, 1, 2, 3].map(i => padL + 46 + ((plotW - 92) / 3) * i);
+
+      // Top Panel: Score Trend (1.0 - 5.0)
+      const topY = 18, topH = 162;
+      const yScore = v => topY + ((5.0 - Math.max(1, Math.min(5, v))) / 4.0) * topH;
+
+      // Divider & Bottom Panel: Early Exits Bar Strip
+      const divY = 194;
+      const botY = 216, botH = 54;
+      const botBase = botY + botH;
+      const maxExit = Math.max(4, ...exits);
+      const yExit = v => botY + ((maxExit - v) / maxExit) * botH;
+
+      function smoothPath(vals) {
+        const pts = vals.map((v, i) => [xs[i], yScore(v)]);
+        let d = `M ${pts[0][0]} ${pts[0][1]}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const cx = (pts[i][0] + pts[i + 1][0]) / 2;
+          d += ` C ${cx} ${pts[i][1]}, ${cx} ${pts[i + 1][1]}, ${pts[i + 1][0]} ${pts[i + 1][1]}`;
+        }
+        return d;
+      }
+
+      const expPath = smoothPath(exp);
+      const areaPath = `${expPath} L ${xs[3]} ${topY + topH} L ${xs[0]} ${topY + topH} Z`;
+      const labels = ['Day 7', 'Day 30', 'Day 60', 'Day 90'];
+      const minIdx = exp.indexOf(Math.min(...exp));
+
+
+      // Top gridlines + 4.0 Target line
+      const gridSvg = [5.0, 4.0, 3.0, 2.0, 1.0].map(t => {
+        const y = yScore(t);
+        const isTarget = t === 4.0;
+        return `
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}"
+            stroke="${isTarget ? '#94A3B8' : '#F1F5F9'}"
+            stroke-width="${isTarget ? '1.1' : '1'}"
+            ${isTarget ? 'stroke-dasharray="4 3"' : ''}/>
+          <text x="${padL - 8}" y="${y + 3.5}" text-anchor="end" font-size="10" fill="#64748B" class="mono">${t.toFixed(1)}</text>
+        `;
+      }).join('');
+
+      const targetTag = `<text x="${padL + 6}" y="${yScore(4.0) - 5}" text-anchor="start" font-size="9.5" font-weight="700" fill="#64748B">Target 4.0</text>`;
+
+      // Top panel points + non-overlapping value labels
+      const dotsSvg = labels.map((lbl, i) => {
+        const yE = yScore(exp[i]);
+        const yI = yScore(intent[i]);
+        const yM = yScore(mgr[i]);
+        const tipHtml = `<strong>${lbl}</strong>Overall Score: ${exp[i].toFixed(2)} / 5<br/>Intent to Stay: ${intent[i].toFixed(2)} / 5<br/>Manager Support: ${mgr[i].toFixed(2)} / 5<br/><span style=color:#FDA4AF>Early Exits: ${exits[i]}</span>`;
+
+        // Smart placement so Overall Score label never overlaps Intent to Stay dot
+        const expLabelY = (yI < yE && (yE - yI) < 22) ? Math.min(topY + topH - 4, yE + 17) : Math.max(topY + 10, yE - 10);
+        // Smart placement for Manager Support label (below dot unless too close to bottom)
+        const mgrLabelY = (yM + 17 <= topY + topH + 2 && Math.abs((yM + 17) - expLabelY) > 12) ? yM + 17 : Math.max(topY + 10, yM - 10);
+
+        return `
+          <circle cx="${xs[i]}" cy="${yI}" r="4" fill="#059669" style="cursor:pointer" onmousemove="showTip(event, '${tipHtml}')" onmouseleave="hideTip()"/>
+          <circle cx="${xs[i]}" cy="${yE}" r="5.2" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5" style="cursor:pointer" onmousemove="showTip(event, '${tipHtml}')" onmouseleave="hideTip()"/>
+          <circle cx="${xs[i]}" cy="${yM}" r="4.4" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2" style="cursor:pointer" onmousemove="showTip(event, '${tipHtml}')" onmouseleave="hideTip()"/>
+          <text x="${xs[i]}" y="${expLabelY}" text-anchor="middle" font-size="10" font-weight="700" fill="#2563EB" class="mono">${exp[i].toFixed(2)}</text>
+          <text x="${xs[i]}" y="${mgrLabelY}" text-anchor="middle" font-size="10" font-weight="700" fill="#B45309" class="mono">${mgr[i].toFixed(2)}</text>
+        `;
+      }).join('');
+
+      // Bottom panel: Early Exits bar strip
+      const botGridSvg = `
+        <line x1="${padL}" y1="${divY}" x2="${W - padR}" y2="${divY}" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="${padL}" y1="${botBase}" x2="${W - padR}" y2="${botBase}" stroke="#CBD5E1" stroke-width="1.1"/>
+        <text x="${padL - 8}" y="${botY + 4}" text-anchor="end" font-size="10" fill="#BE123C" class="mono">${maxExit}</text>
+        <text x="${padL - 8}" y="${botBase + 3}" text-anchor="end" font-size="10" fill="#64748B" class="mono">0</text>
+      `;
+
+      const barsSvg = exits.map((v, i) => {
+        const yTop = yExit(v);
+        const bh = Math.max(v > 0 ? 6 : 2, botBase - yTop);
+        const isHigh = v > 0 && v >= maxExit * 0.6;
+        const fillCol = v === 0 ? '#E2E8F0' : (isHigh ? '#E11D48' : '#FECDD3');
+        const strokeCol = v === 0 ? '#CBD5E1' : '#E11D48';
+        const txtCol = v === 0 ? '#64748B' : '#BE123C';
+        const exitWord = v === 1 ? 'exit' : 'exits';
+        const tipHtml = `<strong>${labels[i]} · Early Exits</strong><span style=color:#FDA4AF>${v} ${exitWord} (&lt;90 days)</span><br/>Overall Score: ${exp[i].toFixed(2)} / 5<br/>Manager Support: ${mgr[i].toFixed(2)} / 5`;
+
+        return `
+          <rect x="${xs[i] - 26}" y="${botBase - bh}" width="52" height="${bh}" rx="6" fill="${fillCol}" stroke="${strokeCol}" stroke-width="1.2"
+            style="cursor:pointer" onmousemove="showTip(event, '${tipHtml}')" onmouseleave="hideTip()"/>
+          <text x="${xs[i]}" y="${botBase - bh - 6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${txtCol}">${v} ${exitWord}</text>
+          <text x="${xs[i]}" y="${H - 10}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${i === minIdx ? '#E11D48' : '#334155'}">${labels[i]}</text>
+        `;
+      }).join('');
+
+      document.getElementById('trajectorySvgBox').innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="chart-svg" role="img" aria-label="90-Day New-Hire Journey">
+          <defs><linearGradient id="expGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563EB" stop-opacity="0.14"/><stop offset="100%" stop-color="#2563EB" stop-opacity="0.0"/></linearGradient></defs>
+          ${gridSvg}${targetTag}
+          <path d="${areaPath}" fill="url(#expGrad)"/>
+          <path d="${expPath}" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="${smoothPath(intent)}" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+          <path d="${smoothPath(mgr)}" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"/>
+          ${dotsSvg}
+          ${botGridSvg}${barsSvg}
+          <text x="14" y="${topY + topH / 2}" transform="rotate(-90 14 ${topY + topH / 2})" text-anchor="middle" font-size="10" font-weight="600" fill="#64748B">Score (1–5)</text>
+          <text x="14" y="${botY + botH / 2}" transform="rotate(-90 14 ${botY + botH / 2})" text-anchor="middle" font-size="10" font-weight="600" fill="#BE123C">Exits</text>
+        </svg>
+      `;
+
+      const titles = ['Landing & Access', 'Reality & Role Clarity', 'Workload & Delivery', 'Growth & Belonging'];
+      document.getElementById('milestoneCallouts').innerHTML = labels.map((lbl, i) => `
+        <div class="ms-box ${i === minIdx ? 'alert' : ''}">
+          <div class="ms-kicker">${lbl}${i === minIdx ? ' · Lowest Dip' : ''}</div>
+          <div class="ms-title">${titles[i]}</div>
+          <div class="ms-sub" style="color:${i === minIdx ? 'var(--rose)' : 'var(--slate-600)'}">Score ${exp[i].toFixed(2)} · ${exits[i]} ${exits[i] === 1 ? 'exit' : 'exits'}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderQuadrantSvg(areas) {
+      const box = document.getElementById('quadrantSvgBox');
+      if (!areas || !areas.length) {
+        box.innerHTML = '<div style="font-size:12px;color:var(--slate-500);padding:20px 0;text-align:center;">No area data for this filter.</div>';
+        return;
+      }
+
+      // Top 5 lowest-scoring risk areas (tie-break by highest exits / risk)
+      const byLowest = [...areas].sort((a, b) => (a.score - b.score) || (b.exits - a.exits) || (b.risk - a.risk));
+      const topRisks = byLowest.slice(0, Math.min(5, byLowest.length));
+      const riskIds = new Set(topRisks.map(a => a.id));
+
+      // Top 3 highest-scoring strengths (excluding items already shown in topRisks)
+      const byHighest = [...areas].filter(a => !riskIds.has(a.id)).sort((a, b) => (b.score - a.score) || (a.risk - b.risk));
+      const topStrengths = byHighest.slice(0, Math.min(3, byHighest.length));
+
+      function rowHtml(a, isStrength) {
+        const pct = Math.max(6, Math.min(100, (a.score / 5.0) * 100));
+        const barCol = isStrength
+          ? '#059669'
+          : (a.score < 3.0 ? '#E11D48' : a.score < 3.6 ? '#D97706' : '#2563EB');
+        const pillHtml = isStrength
+          ? `<span class="rank-pill b-emerald">Strength</span>`
+          : (a.exits > 0
+              ? `<span class="rank-pill b-rose">${a.exits} exit${a.exits > 1 ? 's' : ''}</span>`
+              : `<span class="rank-pill b-amber">${a.risk}% risk</span>`);
+        const safeName = a.name.replace(/'/g, "\'");
+        const tipHtml = `<strong>${safeName}</strong>Score: ${a.score.toFixed(2)} / 5.0<br/>Attrition Risk: ${a.risk}%<br/>1:1: ${a.oneOnOne} · FG: ${a.fg} · Exits: ${a.exits}<br/><span class=t-muted>Owner: ${a.owner.replace(/'/g, "\'")} (click to inspect)</span>`;
+        return `
+          <div class="rank-row" onclick="openDrawer('${a.id}')" onmousemove="showTip(event, '${tipHtml}')" onmouseleave="hideTip()">
+            <div class="rank-name" title="${a.name}">${a.name}</div>
+            <div class="rank-track" title="Score ${a.score.toFixed(2)} / 5.0 (target 4.0)">
+              <div class="rank-fill" style="width:${pct.toFixed(1)}%;background:${barCol};"></div>
+              <div class="rank-target"></div>
+            </div>
+            <div class="rank-meta">
+              <span class="rank-score mono">${a.score.toFixed(2)}</span>
+              ${pillHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      const riskSection = `
+        <div>
+          <div class="rank-group-lbl" style="color:var(--rose);">
+            <span>Top ${topRisks.length} Risk Areas · Fix First</span>
+            <span style="color:var(--slate-400);font-weight:600;">Score / 5.0</span>
+          </div>
+          <div class="rank-list">${topRisks.map(a => rowHtml(a, false)).join('')}</div>
+        </div>
+      `;
+
+      const strengthSection = topStrengths.length ? `
+        <div class="rank-divider"></div>
+        <div>
+          <div class="rank-group-lbl" style="color:var(--emerald);">
+            <span>Top ${topStrengths.length} Strengths · Protect &amp; Scale</span>
+            <span style="color:var(--slate-400);font-weight:600;">Score / 5.0</span>
+          </div>
+          <div class="rank-list">${topStrengths.map(a => rowHtml(a, true)).join('')}</div>
+        </div>
+      ` : '';
+
+      box.innerHTML = `<div class="rank-wrap">${riskSection}${strengthSection}</div>`;
+    }
+
+    const STORAGE_KEY = 'vow_dashboard_csv_v1';
+
+    function setEmptyMode(isEmpty) {
+      document.getElementById('emptyState').classList.toggle('hidden', !isEmpty);
+      document.getElementById('readoutBar').classList.toggle('hidden', isEmpty);
+      document.getElementById('csvBanner').classList.toggle('active', !isEmpty);
+      ['overview', 'matrix', 'voices', 'actions'].forEach(t => {
+        const el = document.getElementById(`tab-${t}`);
+        if (isEmpty) el.classList.add('hidden');
+      });
+      if (!isEmpty) {
+        const activeBtn = document.querySelector('#mainNav .nav-btn.active');
+        switchTab(activeBtn ? activeBtn.dataset.tab : 'overview');
+      }
+    }
+
+    function renderAll() {
+      if (!liveCsvRows || !liveCsvRows.length) {
+        setEmptyMode(true);
+        return;
+      }
+      setEmptyMode(false);
+      const snap = computeLiveSnapshot();
+      const { stats, areas, voices, actions } = snap;
+      renderedAreasCache = areas;
+
+      const avgScore = (areas.reduce((s, a) => s + a.score, 0) / Math.max(1, areas.length)).toFixed(2);
+      const sorted = [...areas].sort((a, b) => b.risk - a.risk);
+      const top1 = sorted[0] || { name: 'None', score: 0 };
+      const top2 = sorted[1] || top1;
+
+      document.getElementById('badgeSurveys').textContent = `${stats.surveys} Surveys`;
+      document.getElementById('badgeOneOnOne').textContent = `${stats.oneOnOne} 1:1 Notes`;
+      document.getElementById('badgeFG').textContent = `${stats.fg} Focus Groups`;
+      document.getElementById('badgeExits').textContent = `${stats.exits} Early Exits`;
+
+      const scope = currentDept === 'All' ? 'Across all departments' : `In ${currentDept}`;
+      const ms = currentMilestone === 'All' ? '0–90 days' : currentMilestone;
+      document.getElementById('executiveNarrative').innerHTML =
+        `${scope} (${ms}), <strong>${top1.name}</strong> (${top1.score}/5) and <strong>${top2.name}</strong> (${top2.score}/5) drive the highest early-attrition risk across Surveys, 1:1s, Focus Groups, and Exit Interviews.`;
+
+      document.getElementById('kpiRetentionVal').textContent = `${stats.retention.toFixed(1)}%`;
+      document.getElementById('kpiCohortSize').textContent = `${stats.totalEmps} hires tracked`;
+      document.getElementById('kpiExitsCount').textContent = `${stats.exits} hires (${stats.prevExits} preventable)`;
+      document.getElementById('kpiOverallScore').textContent = avgScore;
+      document.getElementById('kpiEnpsBadge').textContent = `eNPS ${stats.enps >= 0 ? '+' : ''}${stats.enps}`;
+      document.getElementById('kpiIntentStay').textContent = `${stats.intent.toFixed(2)} / 5.0`;
+      document.getElementById('kpiRiskCount').textContent = stats.riskCount;
+      document.getElementById('kpiRiskPct').textContent = `${((stats.riskCount / Math.max(1, stats.totalEmps)) * 100).toFixed(1)}% of new hires`;
+      document.getElementById('kpiTopTrigger').textContent = top1.name;
+      document.getElementById('kpiSavesVal').textContent = stats.saves;
+      document.getElementById('kpiSlaBadge').textContent = `${stats.slaPct}% Resolved`;
+      document.getElementById('kpiOpenActions').textContent = `${stats.openActions} open`;
+      document.getElementById('topConvergenceBadge').textContent = top1.name;
+
+      renderTrajectorySvg(stats);
+      renderQuadrantSvg(areas);
+
+      // 4-Channel Cards
+      const channels = [
+        { name: 'Day 7 · 30 · 60 · 90 Surveys', count: `${stats.surveys} responses`, dot: 'var(--blue)', tagCls: 'b-blue', tag: 'Score Tracking', summary: `Overall average ${avgScore}/5 across ${areas.length} tracked feedback areas.` },
+        { name: '1:1 Discussions (HRBP & Manager)', count: `${stats.oneOnOne} logged`, dot: 'var(--indigo)', tagCls: 'b-indigo', tag: 'Early Check-In', summary: `Captures early friction before Day 30; top focus area: ${top1.name}.` },
+        { name: 'Focus Groups (New-Hire Batches)', count: `${stats.fg} sessions`, dot: 'var(--amber)', tagCls: 'b-amber', tag: 'Group Trends', summary: `Surfaces shared team-level issues across new-hire batches and departments.` },
+        { name: 'Exit Interviews (<90 Days)', count: `${stats.exits} exits`, dot: 'var(--rose)', tagCls: 'b-rose', tag: 'Exit Reasons', summary: `${stats.prevExits} of ${stats.exits} early exits flagged as preventable.` }
+      ];
+      document.getElementById('channelCards').innerHTML = channels.map(c => `
+        <div class="ch-item">
+          <div class="ch-top">
+            <div class="ch-name"><span class="dot" style="background:${c.dot}"></span>${c.name}</div>
+            <div style="display:flex;align-items:center;gap:6px;"><span class="badge ${c.tagCls}">${c.tag}</span><span class="mono" style="font-size:11px;font-weight:700;color:var(--slate-600)">${c.count}</span></div>
+          </div>
+          <p class="ch-desc">${c.summary}</p>
+        </div>
+      `).join('');
+
+      // Overview Actions
+      document.getElementById('overviewActionsList').innerHTML = actions.slice(0, 4).map(a => `
+        <div class="act-item">
+          <div style="min-width:0">
+            <div class="act-meta"><span class="act-area">${a.area}</span><span>·</span><span>${a.source}</span></div>
+            <div class="act-fix">${a.fix}</div>
+            <div class="act-meta"><span><strong>Owner:</strong> ${a.owner}</span><span>·</span><span style="color:var(--emerald);font-weight:700">${a.outcome}</span></div>
+          </div>
+          <div class="act-right">${statusBadge(a.status)}</div>
+        </div>
+      `).join('') || `<div style="font-size:12px;color:var(--slate-500)">No actions logged for this filter yet.</div>`;
+
+      renderMatrixTable(areas);
+      renderVoicesFeed(voices);
+      renderActionsTable(actions);
+    }
+
+    function renderMatrixTable(areas) {
+      const q = (document.getElementById('matrixSearch').value || '').toLowerCase();
+      const sort = document.getElementById('matrixSort').value;
+      let list = areas.filter(a => a.name.toLowerCase().includes(q) || a.owner.toLowerCase().includes(q));
+      if (sort === 'risk') list.sort((a, b) => b.risk - a.risk);
+      else if (sort === 'scoreAsc') list.sort((a, b) => a.score - b.score);
+      else if (sort === 'scoreDesc') list.sort((a, b) => b.score - a.score);
+      else if (sort === 'mentions') list.sort((a, b) => b.totalQual - a.totalQual);
+
+      document.getElementById('matrixTableBody').innerHTML = list.map(a => {
+        const spark = a.trend.map(v => {
+          const h = Math.max(5, Math.round((v / 5) * 20));
+          const col = v < 3.5 ? '#FB7185' : v < 3.9 ? '#FBBF24' : '#10B981';
+          return `<span class="spark-bar" style="height:${h}px;background:${col}" title="${v}"></span>`;
+        }).join('');
+        return `
+          <tr class="clickable" onclick="openDrawer('${a.id}')">
+            <td style="font-weight:700;color:var(--ink)">${a.name}</td>
+            <td><span class="score-chip mono ${scoreBadgeClass(a.score)}">${a.score.toFixed(2)}</span></td>
+            <td><div class="spark-bars">${spark}</div></td>
+            <td class="mono" style="text-align:center;font-weight:700;color:${a.oneOnOne > 0 ? 'var(--indigo)' : 'var(--slate-300)'}">${a.oneOnOne}</td>
+            <td class="mono" style="text-align:center;font-weight:700;color:${a.fg > 0 ? 'var(--amber)' : 'var(--slate-300)'}">${a.fg}</td>
+            <td class="mono" style="text-align:center;font-weight:700;color:${a.exits > 0 ? 'var(--rose)' : 'var(--slate-300)'}">${a.exits}</td>
+            <td>${riskBadge(a.risk)}</td>
+            <td style="color:var(--slate-600);font-weight:500">${a.owner}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderVoicesFeed(voices) {
+      const list = voices.filter(v => (currentVoiceChannel === 'All' || v.channel === currentVoiceChannel) && (currentVoiceSentiment === 'All' || v.sentiment === currentVoiceSentiment));
+      const el = document.getElementById('voicesFeed');
+      if (!list.length) {
+        el.innerHTML = `<div class="card" style="grid-column:span 2;text-align:center;color:var(--slate-500);font-size:12.5px;">No qualitative entries match the current filters.</div>`;
+        return;
+      }
+      el.innerHTML = list.map(v => `
+        <div class="voice-card">
+          <div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+              <div style="display:flex;align-items:center;gap:8px;">${channelBadge(v.channel)}<span style="font-size:11.5px;font-weight:600;color:var(--slate-500)">${v.dept} · ${v.milestone}</span></div>
+              <span style="font-size:11.5px;font-weight:700;color:${v.sentiment === 'Risk' ? 'var(--rose)' : 'var(--emerald)'}">${v.area}</span>
+            </div>
+            <p class="voice-quote">"${v.quote}"</p>
+          </div>
+          <div class="voice-foot">
+            <div><strong style="color:var(--ink)">Action Taken:</strong> ${v.action}</div>
+            <div style="font-size:11.5px;color:var(--slate-500)"><strong>Owner:</strong> ${v.owner}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderActionsTable(actions) {
+      const st = document.getElementById('actionStatusFilter').value;
+      const list = actions.filter(a => st === 'All' || a.status === st);
+      document.getElementById('actionsTableBody').innerHTML = list.map(a => `
+        <tr>
+          <td><div style="font-weight:700;color:var(--ink)">${a.area}</div><div style="font-size:11px;color:var(--slate-500);margin-top:2px;">${a.source} · ${a.dept}</div></td>
+          <td style="color:var(--slate-700);max-width:340px;">${a.fix}</td>
+          <td style="font-weight:600;color:var(--ink)">${a.owner}</td>
+          <td>${statusBadge(a.status)}</td>
+          <td style="font-weight:700;color:var(--emerald)">${a.outcome}</td>
+        </tr>
+      `).join('') || `<tr><td colspan="5" style="text-align:center;color:var(--slate-500);padding:20px;">No actions match this filter.</td></tr>`;
+    }
+
+    function openDrawer(areaId) {
+      const a = renderedAreasCache.find(x => x.id === areaId);
+      if (!a) return;
+      document.getElementById('drawerTitle').textContent = a.name;
+      document.getElementById('drawerCategory').textContent = `Owner: ${a.owner}`;
+      document.getElementById('drawerBody').innerHTML = `
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+          <div class="d-box" style="background:var(--surface)"><div style="font-size:11px;color:var(--slate-500);font-weight:600">Survey Score</div><div class="mono" style="font-size:20px;font-weight:800;margin-top:4px;">${a.score.toFixed(2)}<span style="font-size:11px;color:var(--slate-400)"> /5</span></div></div>
+          <div class="d-box" style="background:var(--surface)"><div style="font-size:11px;color:var(--slate-500);font-weight:600">Attrition Risk</div><div class="mono" style="font-size:20px;font-weight:800;margin-top:4px;color:${a.risk >= 65 ? 'var(--rose)' : a.risk >= 40 ? 'var(--amber)' : 'var(--emerald)'}">${a.risk}%</div></div>
+          <div class="d-box" style="background:var(--surface)"><div style="font-size:11px;color:var(--slate-500);font-weight:600">Total Mentions</div><div class="mono" style="font-size:20px;font-weight:800;margin-top:4px;">${a.totalQual}</div></div>
+        </div>
+        <div class="d-box">
+          <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--slate-400);margin-bottom:8px;">Milestone Score Progression</div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;">
+            ${['Day 7', 'Day 30', 'Day 60', 'Day 90'].map((m, idx) => `<div style="background:var(--surface);border:1px solid var(--slate-100);border-radius:8px;padding:8px;"><div style="font-size:10px;color:var(--slate-500);font-weight:600">${m}</div><div class="mono" style="font-size:14px;font-weight:800;margin-top:2px;">${a.trend[idx].toFixed(1)}</div></div>`).join('')}
+          </div>
+        </div>
+        <div class="d-box" style="display:flex;flex-direction:column;gap:8px;">
+          <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--slate-400);">Feedback Breakdown</div>
+          <div style="display:flex;justify-content:space-between;"><span>1:1 Discussions</span><strong class="mono" style="color:var(--indigo)">${a.oneOnOne}</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span>Focus Groups</span><strong class="mono" style="color:var(--amber)">${a.fg}</strong></div>
+          <div style="display:flex;justify-content:space-between;"><span>Early Exit Interviews</span><strong class="mono" style="color:var(--rose)">${a.exits}</strong></div>
+        </div>
+        <div class="d-box" style="background:var(--rose-soft);border-color:var(--rose-border);"><div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--rose);margin-bottom:5px;">Sample Employee Comment</div><div style="font-size:13px;color:var(--ink);font-weight:500;">"${a.quote}"</div></div>
+        <div class="d-box" style="background:var(--blue-soft);border-color:var(--blue-border);"><div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--blue);margin-bottom:5px;">Assigned Closed-Loop Fix</div><div style="font-size:13px;color:var(--ink);font-weight:500;">${a.fix}</div><div style="font-size:11.5px;color:#1E40AF;margin-top:6px;"><strong>Owner:</strong> ${a.owner}</div></div>
+      `;
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.getElementById('detailDrawer').classList.add('open');
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.getElementById('detailDrawer').classList.remove('open');
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      if (!liveCsvRows || !liveCsvRows.length) return;
+      ['overview', 'matrix', 'voices', 'actions'].forEach(t => document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab));
+    }
+
+    function clearDashboardData() {
+      liveCsvRows = null;
+      liveFileName = '';
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      document.getElementById('csvUpload').value = '';
+      const rEl = document.getElementById('csvReplace');
+      if (rEl) rEl.value = '';
+      const eEl = document.getElementById('csvUploadEmpty');
+      if (eEl) eEl.value = '';
+      populateDeptDropdown([]);
+      renderAll();
+      showToast('Cleared old data. Upload a new CSV whenever you are ready.');
+    }
+
+    function applyCsvData(parsed, fileName, saveToStorage = true) {
+      liveCsvRows = parsed;
+      liveFileName = fileName;
+      if (saveToStorage) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ fileName, rows: parsed })); } catch (e) {}
+      }
+      const depts = [...new Set(parsed.map(r => r.department).filter(Boolean))].sort();
+      populateDeptDropdown(depts.length ? depts : ['General']);
+      document.getElementById('csvBannerText').textContent = `Live Data Active: "${fileName}" (${parsed.length} rows — saved in browser)`;
+      renderAll();
+    }
+
+    function openPasteModal() {
+      const m = document.getElementById('pasteModal');
+      const ta = document.getElementById('pasteInput');
+      ta.value = '';
+      m.classList.add('open');
+      setTimeout(() => ta.focus(), 60);
+    }
+    function closePasteModal() {
+      document.getElementById('pasteModal').classList.remove('open');
+    }
+    function loadPastedData() {
+      const raw = document.getElementById('pasteInput').value;
+      const parsed = parseCSV(raw);
+      if (!parsed.length) {
+        showToast('No valid rows detected. Make sure you included Row 1 headers when copying from Excel.');
+        return;
+      }
+      const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      applyCsvData(parsed, `Excel Paste (${nowStr})`, true);
+      closePasteModal();
+      showToast(`Loaded ${parsed.length} rows directly from Excel!`);
+    }
+
+    async function handleCsvFile(file, inputEl) {
+      if (!file) return;
+      const lower = (file.name || '').toLowerCase();
+      if (lower.endsWith('.xlsx')) {
+        try {
+          const buf = await file.arrayBuffer();
+          const { rows, sheetName } = await parseXLSX(buf);
+          if (inputEl) inputEl.value = '';
+          if (!rows.length) {
+            showToast('No valid feedback rows found in this Excel workbook.');
+            return;
+          }
+          applyCsvData(rows, `${file.name} [${sheetName}]`, true);
+          showToast(`Loaded ${rows.length} rows directly from "${file.name}" (${sheetName})!`);
+        } catch (err) {
+          if (inputEl) inputEl.value = '';
+          showToast('Could not read Excel file. Make sure it is a standard .xlsx workbook.');
+        }
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const parsed = parseCSV(reader.result);
+        if (inputEl) inputEl.value = '';
+        if (!parsed.length) {
+          showToast('File appears empty or invalid. Upload an .xlsx workbook or CSV.');
+          return;
+        }
+        applyCsvData(parsed, file.name, true);
+        showToast(`Loaded "${file.name}" (${parsed.length} rows) — old data replaced!`);
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.getElementById('deptFilter').addEventListener('change', e => { currentDept = e.target.value; renderAll(); });
+    document.getElementById('milestoneFilter').addEventListener('change', e => { currentMilestone = e.target.value; renderAll(); });
+    document.getElementById('matrixSearch').addEventListener('input', () => renderMatrixTable(renderedAreasCache));
+    document.getElementById('matrixSort').addEventListener('change', () => renderMatrixTable(renderedAreasCache));
+    document.getElementById('voiceSentimentFilter').addEventListener('change', e => { currentVoiceSentiment = e.target.value; renderAll(); });
+    document.getElementById('actionStatusFilter').addEventListener('change', () => renderAll());
+
+    document.querySelectorAll('.pill-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentVoiceChannel = btn.dataset.channel;
+        document.querySelectorAll('.pill-filter').forEach(b => b.classList.toggle('active', b.dataset.channel === currentVoiceChannel));
+        renderAll();
+      });
+    });
+
+    ['csvUpload', 'csvReplace', 'csvUploadEmpty'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('change', e => handleCsvFile(e.target.files[0], el));
+    });
+
+    // Drag & drop support on empty state
+    const dropZone = document.getElementById('emptyState');
+    ['dragenter', 'dragover'].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.add('dragover'); }));
+    ['dragleave', 'drop'].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.remove('dragover'); }));
+    dropZone.addEventListener('drop', e => {
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) handleCsvFile(file, null);
+    });
+
+    // Init: load previously saved CSV if present, otherwise show clean empty state
+    populateDeptDropdown([]);
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsedSaved = JSON.parse(saved);
+        if (parsedSaved && Array.isArray(parsedSaved.rows) && parsedSaved.rows.length) {
+          applyCsvData(parsedSaved.rows, parsedSaved.fileName || 'Saved Data.csv', false);
+        } else {
+          renderAll();
+        }
+      } else {
+        renderAll();
+      }
+    } catch (e) {
+      renderAll();
+    }
+  </script>
+</body>
+</html>
